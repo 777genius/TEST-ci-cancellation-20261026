@@ -1,0 +1,19 @@
+name: EF97 queue semantics TEST
+on:
+  push:
+    branches: [test/ef97-queue-20261215]
+permissions:
+  contents: read
+concurrency:
+  group: ef97-queue-semantics-test
+  queue: max
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Hold the test slot
+        run: |
+          echo "test run $GITHUB_RUN_ID begins"
+          sleep 45
+          echo "test run $GITHUB_RUN_ID ends"
